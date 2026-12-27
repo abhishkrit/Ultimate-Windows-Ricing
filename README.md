@@ -141,7 +141,7 @@ winget install LibreWolf.LibreWolf
    Toggle it to **`true`**.
 2. Go to `about:support` → under **Application Basics**, find **Profile Folder** and click **Open Folder**.
 3. Create a folder named `chrome` inside your profile folder (if it doesn't already exist).
-4. Copy `librewolf/chrome/userChrome.css` from this repository into that `chrome` folder:
+4. Copy `librewolf/userChrome.css` from this repository into that `chrome` folder:
    ```text
    <Your-LibreWolf-Profile-Folder>\chrome\userChrome.css
    ```
