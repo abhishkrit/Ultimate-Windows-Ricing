@@ -1,6 +1,6 @@
 # 🪟 Ultimate Windows 11 Rice
 
-A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This setup strips away desktop clutter and brings a fast, Linux-inspired aesthetic to Windows using **GlazeWM**, **YASB**, **Flow Launcher**, **ExplorerBlurMica**, **Obsidian**, and **LibreWolf**.
+A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This setup strips away desktop clutter and brings a fast, Linux-inspired aesthetic to Windows using **GlazeWM**, **YASB**, **Flow Launcher**, **ExplorerBlurMica**.
 
 ## 🖼️ Preview
 
