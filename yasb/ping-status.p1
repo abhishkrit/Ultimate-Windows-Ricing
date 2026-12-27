@@ -1,0 +1,60 @@
+param(
+    [Parameter(Mandatory = $true)]
+    [ValidateSet("up", "down")]
+    [string]$Mode
+)
+
+$ErrorActionPreference = "SilentlyContinue"
+$cache = Join-Path $env:TEMP "yasb-ping.json"
+$staleSec = 3
+
+function Get-PingMs {
+    $raw = ping -n 1 -w 1500 1.1.1.1 2>$null | Out-String
+    if ($raw -match "time[=<]\s*(\d+)\s*ms") {
+        return [int]$Matches[1]
+    }
+    if ($raw -match "time<1ms") {
+        return 0
+    }
+    return $null
+}
+
+function Read-Cache {
+    if (-not (Test-Path $cache)) {
+        return $null
+    }
+    try {
+        return Get-Content -Path $cache -Raw | ConvertFrom-Json
+    } catch {
+        return $null
+    }
+}
+
+$now = [DateTimeOffset]::Now.ToUnixTimeSeconds()
+$data = Read-Cache
+$needsRefresh = $true
+
+if ($null -ne $data -and $null -ne $data.t) {
+    $age = $now - [int64]$data.t
+    if ($age -ge 0 -and $age -le $staleSec) {
+        $needsRefresh = $false
+    }
+}
+
+if ($needsRefresh) {
+    $ms = Get-PingMs
+    $payload = @{
+        t  = $now
+        ms = $ms
+    } | ConvertTo-Json -Compress
+    Set-Content -Path $cache -Value $payload -Encoding UTF8
+    $data = $payload | ConvertFrom-Json
+}
+
+$online = $null -ne $data.ms -and "$($data.ms)" -ne ""
+
+if ($Mode -eq "up" -and $online) {
+    [Console]::Out.Write("$($data.ms)")
+} elseif ($Mode -eq "down" -and -not $online) {
+    [Console]::Out.Write("offline")
+}
