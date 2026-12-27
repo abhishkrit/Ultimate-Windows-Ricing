@@ -109,7 +109,7 @@ To make sure everything launches automatically when you log in:
 | Keybind | Action |
 | :--- | :--- |
 | `Alt + Enter` | Open terminal *(update to match your config)* |
-| `Windows Key ` | Open Flow Launcher |
+| `Alt + Space ` | Open Flow Launcher | *(update to match your config i personally added as the windows key)*
 | `Alt + 1-9` | Switch workspace |
 | `Alt + Shift + Q` | Close focused window |
 | `Alt + Shift + R` | Reload GlazeWM config |
