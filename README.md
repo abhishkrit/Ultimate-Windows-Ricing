@@ -2,7 +2,16 @@
 
 A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This setup strips away desktop clutter and brings a fast, Linux-inspired aesthetic to Windows using **GlazeWM**, **YASB**, **Flow Launcher**, **ExplorerBlurMica**, **Obsidian**, and **LibreWolf**.
 
-![Desktop Screenshot](assets/screenshot.png)
+## 🖼️ Preview
+
+**Clean Desktop**
+![Clean Desktop](assets/desktop.png)
+
+**Tiled Windows + Flow Launcher**
+![Tiled Layout](assets/tiled.png)
+
+**Transparent File Explorer (ExplorerBlurMica)**
+![File Explorer](assets/explorer.png)
 
 
 ---
