@@ -1,6 +1,6 @@
 # 🪟 Ultimate Windows 11 Rice
 
-A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This setup strips away desktop clutter and brings a fast, Linux-inspired aesthetic to Windows using **GlazeWM**, **YASB**, and **Flow Launcher**.
+A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This setup strips away desktop clutter and brings a fast, Linux-inspired aesthetic to Windows using **GlazeWM**, **YASB**, **Flow Launcher**, **Obsidian**, and **LibreWolf**.
 
 ![Desktop Screenshot](assets/screenshot.png)
 
@@ -14,6 +14,8 @@ A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This 
 - **[GlazeWM](https://github.com/glzr-io/glazewm):** Tiling window manager for Windows (inspired by i3/bspwm) with custom keybindings and gaps.
 - **[YASB](https://github.com/amnweb/yasb):** Highly customizable, sleek top status bar.
 - **[Flow Launcher](https://www.flowlauncher.com/):** Fast, keyboard-centric app launcher and productivity tool.
+- **[Obsidian](https://obsidian.md/):** Local-first Markdown text editor and knowledge base.
+- **[LibreWolf](https://librewolf.net/):** Privacy-focused, hardened Firefox fork set as the default browser.
 - **Wallpapers:** Curated wallpapers matching the setup's aesthetic.
 
 ---
@@ -81,30 +83,20 @@ winget install Flow-Launcher.Flow-Launcher
 
 ---
 
-### 5. 🖼️ Wallpapers
+### 5. 📝 Obsidian (Text Editor & Notes)
 
-All wallpapers used in this setup are included in the [`wallpapers/`](./wallpapers) folder.
+Install via `winget`:
+```powershell
+winget install Obsidian.Obsidian
+```
 
-- Right-click your chosen image → **Set as desktop background** (or open **Settings → Personalization → Background**).
-- *(Optional: Credit the original artists or drop links here if you grabbed them online.)*
-
----
-
-## 🚀 Auto-Start on Boot
-
-To make sure everything launches automatically when you log in:
-1. Press `Win + R`, type `shell:startup`, and press **Enter**.
-2. Create shortcuts for **GlazeWM**, **YASB**, and **Flow Launcher** inside this folder (or enable "Start on boot" inside each app's settings).
+- Set it as your go-to Markdown/text editor for notes, docs, and daily workflows.
+- *(Optional: Mention your favorite theme or plugins here, like Minimal, Vim keybindings, etc.)*
 
 ---
 
-## 📂 Repository Structure
+### 6. 🦊 LibreWolf (Default Browser)
 
-```text
-.
-├── assets/
-│   └── screenshot.png       # Desktop preview
-├── glazewm/
-│   └── config.yaml          # GlazeWM keybindings, gaps & workspaces
-├── wallpapers/
-│   └── ...                  # Wallpapers used in this rice
+Install via `winget`:
+```powershell
+winget install Libre
