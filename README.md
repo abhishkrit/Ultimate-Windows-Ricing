@@ -118,7 +118,7 @@ winget install Obsidian.Obsidian
 1. Copy the Markdown files from `obsidian/templates/` in this repository into your vault's templates folder (e.g., `YourVault/Templates/`).
 2. Open Obsidian → **Settings → Core plugins** and enable **Templates**.
 3. Open **Templates** settings and set the **Template folder location** to that folder.
-4. *(Optional: Mention your favorite theme or community plugins here, e.g., Minimal, Templater, etc.)*
+4. *(Use Jetbrains mono to match aesthetics )*
 
 ---
 
