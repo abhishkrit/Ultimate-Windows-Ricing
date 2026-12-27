@@ -122,7 +122,7 @@ winget install Obsidian.Obsidian
 
 ---
 
-### 7. 🦊 LibreWolf (Default Browser & Config)
+### 7. 🦊 LibreWolf (Default Browser & Custom `userChrome.css`)
 
 Install via `winget`:
 ```powershell
@@ -133,14 +133,19 @@ winget install LibreWolf.LibreWolf
 1. Open **Settings → Apps → Default apps**.
 2. Search for **LibreWolf** and click **Set default**.
 
-**Applying my config:**
-1. Copy `librewolf/librewolf.overrides.cfg` from this repository.
-2. Paste it into your LibreWolf user directory (create the `.librewolf` folder if it doesn't exist):
+**Applying my custom `userChrome.css`:**
+1. Open LibreWolf, go to `about:config`, accept the risk, and search for:
    ```text
-   %USERPROFILE%\.librewolf\librewolf.overrides.cfg
+   toolkit.legacyUserProfileCustomizations.stylesheets
    ```
-3. Restart LibreWolf to apply the overrides.
-
+   Toggle it to **`true`**.
+2. Go to `about:support` → under **Application Basics**, find **Profile Folder** and click **Open Folder**.
+3. Create a folder named `chrome` inside your profile folder (if it doesn't already exist).
+4. Copy `librewolf/chrome/userChrome.css` from this repository into that `chrome` folder:
+   ```text
+   <Your-LibreWolf-Profile-Folder>\chrome\userChrome.css
+   ```
+5. Restart LibreWolf to see the custom UI.
 ---
 
 ### 8. 🖼️ Wallpapers
@@ -148,7 +153,7 @@ winget install LibreWolf.LibreWolf
 All wallpapers used in this setup are included in the [`wallpapers/`](./wallpapers) folder.
 
 - Right-click your chosen image → **Set as desktop background** (or open **Settings → Personalization → Background**).
-- *(Optional: Credit the original artists or drop links here if you grabbed them online.)*
+
 
 ---
 
