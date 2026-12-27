@@ -3,7 +3,7 @@
 A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This setup strips away desktop clutter and brings a fast, Linux-inspired aesthetic to Windows using **GlazeWM**, **YASB**, and **Flow Launcher**.
 
 ![Desktop Screenshot](assets/screenshot.png)
-*(Replace this with a screenshot of your actual setup!)*
+
 
 ---
 
@@ -14,6 +14,7 @@ A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This 
 - **[GlazeWM](https://github.com/glzr-io/glazewm):** Tiling window manager for Windows (inspired by i3/bspwm) with custom keybindings and gaps.
 - **[YASB](https://github.com/amnweb/yasb):** Highly customizable, sleek top status bar.
 - **[Flow Launcher](https://www.flowlauncher.com/):** Fast, keyboard-centric app launcher and productivity tool.
+- **Wallpapers:** Curated wallpapers matching the setup's aesthetic.
 
 ---
 
@@ -80,6 +81,15 @@ winget install Flow-Launcher.Flow-Launcher
 
 ---
 
+### 5. 🖼️ Wallpapers
+
+All wallpapers used in this setup are included in the [`wallpapers/`](./wallpapers) folder.
+
+- Right-click your chosen image → **Set as desktop background** (or open **Settings → Personalization → Background**).
+- *(Optional: Credit the original artists or drop links here if you grabbed them online.)*
+
+---
+
 ## 🚀 Auto-Start on Boot
 
 To make sure everything launches automatically when you log in:
@@ -96,22 +106,5 @@ To make sure everything launches automatically when you log in:
 │   └── screenshot.png       # Desktop preview
 ├── glazewm/
 │   └── config.yaml          # GlazeWM keybindings, gaps & workspaces
-├── yasb/
-│   ├── config.yaml          # YASB widget layout & configuration
-│   └── styles.css           # YASB styling & colors
-└── README.md
-```
-
----
-
-## ⌨️ Quick Keybindings (GlazeWM)
-
-| Keybind | Action |
-| :--- | :--- |
-| `Alt + Enter` | Open terminal *(update to match your config)* |
-| `Alt + Space ` | Open Flow Launcher | *(update to match your config i personally added as the windows key)*
-| `Alt + 1-9` | Switch workspace |
-| `Alt + Shift + Q` | Close focused window |
-| `Alt + Shift + R` | Reload GlazeWM config |
-
-*(Edit this table to match the exact keybinds inside your `config.yaml`!)*
+├── wallpapers/
+│   └── ...                  # Wallpapers used in this rice
