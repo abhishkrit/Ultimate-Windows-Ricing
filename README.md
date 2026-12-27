@@ -199,4 +199,4 @@ To make sure everything launches automatically when you log in:
 | `Alt + Shift + Q` | Close focused window |
 | `Alt + Shift + R` | Reload GlazeWM config |
 
-*(Edit this table to match the exact keybinds inside your `config.yaml`!)*
+*(I think the keybind for openning flow laucher is Windows key !)*
