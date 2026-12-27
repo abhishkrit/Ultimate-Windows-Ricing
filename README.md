@@ -1,6 +1,6 @@
 # 🪟 Ultimate Windows 11 Rice
 
-A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This setup strips away desktop clutter and brings a fast, Linux-inspired aesthetic to Windows using **GlazeWM**, **YASB**, **Flow Launcher**, **Obsidian**, and **LibreWolf**.
+A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This setup strips away desktop clutter and brings a fast, Linux-inspired aesthetic to Windows using **GlazeWM**, **YASB**, **Flow Launcher**, **ExplorerBlurMica**, **Obsidian**, and **LibreWolf**.
 
 ![Desktop Screenshot](assets/screenshot.png)
 
@@ -14,8 +14,10 @@ A minimal, keyboard-driven, tiling window manager workflow for Windows 11. This 
 - **[GlazeWM](https://github.com/glzr-io/glazewm):** Tiling window manager for Windows (inspired by i3/bspwm) with custom keybindings and gaps.
 - **[YASB](https://github.com/amnweb/yasb):** Highly customizable, sleek top status bar.
 - **[Flow Launcher](https://www.flowlauncher.com/):** Fast, keyboard-centric app launcher and productivity tool.
-- **[Obsidian](https://obsidian.md/):** Local-first Markdown text editor and knowledge base.
-- **[LibreWolf](https://librewolf.net/):** Privacy-focused, hardened Firefox fork set as the default browser.
+- **[ExplorerBlurMica](https://github.com/Maplespe/ExplorerBlurMica):** Adds Blur, Acrylic, or Mica transparency effects to Windows File Explorer.
+- **[Obsidian](https://obsidian.md/):** Local-first Markdown text editor and knowledge base with custom templates.
+- **[LibreWolf](https://librewolf.net/):** Privacy-focused, hardened Firefox fork set as the default browser with custom overrides.
+- **Font:** [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads) for crisp typography and status bar icons.
 - **Wallpapers:** Curated wallpapers matching the setup's aesthetic.
 
 ---
@@ -57,7 +59,9 @@ Install via `winget`:
 ```powershell
 winget install AmN.yasb
 ```
-*(Note: Ensure you have a [Nerd Font](https://www.nerdfonts.com/) installed so icons render properly.)*
+
+**Font requirement:**
+Install **JetBrainsMono Nerd Font** from [Nerd Fonts](https://www.nerdfonts.com/font-downloads) so all icons in the bar render properly.
 
 **Applying my config:**
 1. Copy `config.yaml` and `styles.css` from the `yasb/` folder in this repository.
@@ -83,20 +87,102 @@ winget install Flow-Launcher.Flow-Launcher
 
 ---
 
-### 5. 📝 Obsidian (Text Editor & Notes)
+### 5. ✨ ExplorerBlurMica (Transparent File Explorer)
+
+1. Download the latest release from [ExplorerBlurMica Releases](https://github.com/Maplespe/ExplorerBlurMica/releases).
+2. Extract the archive to a permanent folder (e.g., `C:\Program Files\ExplorerBlurMica`).
+3. Copy my `config.ini` from `explorerblurmica/` in this repo into that folder *(optional, if you're including your config)*.
+4. Right-click **`register.cmd`** and select **Run as administrator**.
+5. Reopen File Explorer to see the effect.
+   *(To uninstall later, run `uninstall.cmd` as administrator.)*
+
+---
+
+### 6. 📝 Obsidian (Text Editor & Templates)
 
 Install via `winget`:
 ```powershell
 winget install Obsidian.Obsidian
 ```
 
-- Set it as your go-to Markdown/text editor for notes, docs, and daily workflows.
-- *(Optional: Mention your favorite theme or plugins here, like Minimal, Vim keybindings, etc.)*
+**Applying my templates:**
+1. Copy the Markdown files from `obsidian/templates/` in this repository into your vault's templates folder (e.g., `YourVault/Templates/`).
+2. Open Obsidian → **Settings → Core plugins** and enable **Templates**.
+3. Open **Templates** settings and set the **Template folder location** to that folder.
+4. *(Optional: Mention your favorite theme or community plugins here, e.g., Minimal, Templater, etc.)*
 
 ---
 
-### 6. 🦊 LibreWolf (Default Browser)
+### 7. 🦊 LibreWolf (Default Browser & Config)
 
 Install via `winget`:
 ```powershell
-winget install Libre
+winget install LibreWolf.LibreWolf
+```
+
+**Set as default browser:**
+1. Open **Settings → Apps → Default apps**.
+2. Search for **LibreWolf** and click **Set default**.
+
+**Applying my config:**
+1. Copy `librewolf/librewolf.overrides.cfg` from this repository.
+2. Paste it into your LibreWolf user directory (create the `.librewolf` folder if it doesn't exist):
+   ```text
+   %USERPROFILE%\.librewolf\librewolf.overrides.cfg
+   ```
+3. Restart LibreWolf to apply the overrides.
+
+---
+
+### 8. 🖼️ Wallpapers
+
+All wallpapers used in this setup are included in the [`wallpapers/`](./wallpapers) folder.
+
+- Right-click your chosen image → **Set as desktop background** (or open **Settings → Personalization → Background**).
+- *(Optional: Credit the original artists or drop links here if you grabbed them online.)*
+
+---
+
+## 🚀 Auto-Start on Boot
+
+To make sure everything launches automatically when you log in:
+1. Press `Win + R`, type `shell:startup`, and press **Enter**.
+2. Create shortcuts for **GlazeWM**, **YASB**, and **Flow Launcher** inside this folder (or enable "Start on boot" inside each app's settings).
+
+---
+
+## 📂 Repository Structure
+
+```text
+.
+├── assets/
+│   └── screenshot.png             # Desktop preview
+├── explorerblurmica/
+│   └── config.ini                 # ExplorerBlurMica config
+├── glazewm/
+│   └── config.yaml                # GlazeWM keybindings, gaps & workspaces
+├── librewolf/
+│   └── librewolf.overrides.cfg    # LibreWolf custom overrides
+├── obsidian/
+│   └── templates/                 # Obsidian Markdown templates
+├── wallpapers/
+│   └── ...                        # Wallpapers used in this rice
+├── yasb/
+│   ├── config.yaml                # YASB widget layout & configuration
+│   └── styles.css                 # YASB styling & colors
+└── README.md
+```
+
+---
+
+## ⌨️ Quick Keybindings (GlazeWM)
+
+| Keybind | Action |
+| :--- | :--- |
+| `Alt + Enter` | Open terminal *(update to match your config)* |
+| `Alt + Space` | Open Flow Launcher |
+| `Alt + 1-9` | Switch workspace |
+| `Alt + Shift + Q` | Close focused window |
+| `Alt + Shift + R` | Reload GlazeWM config |
+
+*(Edit this table to match the exact keybinds inside your `config.yaml`!)*
